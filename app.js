@@ -293,10 +293,6 @@ class TextEdgeApp {
 
     // 清空文本
     async clearText() {
-        if (!confirm('确定要清空所有内容吗？')) {
-            return;
-        }
-
         try {
             await this.db.clear();
             this.textInput.value = '';
