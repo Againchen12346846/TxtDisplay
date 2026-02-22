@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TextEdgeTST - 多格式文本查看器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部标签栏 -->
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="input">
+                <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                </svg>
+                <span>输入</span>
+            </button>
+            <button class="tab-btn" data-tab="plaintext">
+                <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+                <span>纯文本</span>
+            </button>
+            <button class="tab-btn" data-tab="markdown">
+                <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <path d="M7 15V9l2.5 3L12 9v6"></path>
+                    <path d="M17 9v6l-2-2"></path>
+                </svg>
+                <span>Markdown</span>
+            </button>
+            <button class="tab-btn" data-tab="html">
+                <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+                <span>HTML</span>
+            </button>
+        </nav>
+
+        <!-- 内容区域 -->
+        <main class="content-wrapper">
+            <!-- 输入标签页 -->
+            <section class="tab-content active" data-content="input">
+                <div class="input-area">
+                    <div class="input-header">
+                        <h2>文本输入</h2>
+                        <div class="size-info">
+                            <span id="charCount">0</span> 字符 / 
+                            <span id="byteCount">0</span> 字节
+                        </div>
+                    </div>
+                    <textarea 
+                        id="textInput" 
+                        class="text-input" 
+                        placeholder="在此粘贴或输入文本内容...&#10;&#10;支持最大50MB的文本数据"
+                        spellcheck="false"
+                    ></textarea>
+                    <div class="button-group">
+                        <button id="clearBtn" class="btn btn-secondary">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 6h18"></path>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                            </svg>
+                            清空
+                        </button>
+                        <button id="saveBtn" class="btn btn-primary">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                                <polyline points="7 3 7 8 15 8"></polyline>
+                            </svg>
+                            保存
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 纯文本标签页 -->
+            <section class="tab-content" data-content="plaintext">
+                <div class="display-area">
+                    <div class="display-header">
+                        <h2>纯文本视图</h2>
+                        <button id="copyPlaintext" class="btn btn-copy" title="复制文本">
+                            <svg class="btn-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            复制
+                        </button>
+                    </div>
+                    <pre id="plaintextView" class="text-display"></pre>
+                </div>
+            </section>
+
+            <!-- Markdown标签页 -->
+            <section class="tab-content" data-content="markdown">
+                <div class="display-area">
+                    <div class="display-header">
+                        <h2>Markdown 渲染</h2>
+                        <button id="copyMarkdown" class="btn btn-copy" title="复制HTML">
+                            <svg class="btn-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            复制
+                        </button>
+                    </div>
+                    <div id="markdownView" class="markdown-body"></div>
+                </div>
+            </section>
+
+            <!-- HTML标签页 -->
+            <section class="tab-content" data-content="html">
+                <div class="display-area">
+                    <div class="display-header">
+                        <h2>HTML 渲染</h2>
+                        <button id="copyHtml" class="btn btn-copy" title="复制HTML">
+                            <svg class="btn-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            复制
+                        </button>
+                    </div>
+                    <div id="htmlView" class="html-display"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 提示消息 -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <!-- CDN依赖 -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
